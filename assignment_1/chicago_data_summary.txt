@@ -1,0 +1,2 @@
+Total entries: 1000
+Unique crime types: 19

@@ -1,0 +1,42 @@
+name: Assignment 1 - Data Processing
+
+on:
+  push:
+    branches: [ assignment_1 ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.9'
+
+    - name: Install dependencies
+      run: |
+        cd assignment_1
+        pip install -r requirements.txt
+
+    - name: Run data processing script
+      run: |
+        cd assignment_1
+        python fetch_chicago_data.py
+
+    - name: Verify output file exists
+      run: |
+        if [ ! -f assignment_1/chicago_data_summary.txt ]; then
+          echo "Error: Output file not generated"
+          exit 1
+        fi
+        echo "Output file generated successfully"
+
+    - name: Show summary (first 20 lines)
+      run: |
+        head -20 assignment_1/chicago_data_summary.txt
+
